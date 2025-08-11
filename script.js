@@ -1,13 +1,19 @@
 console.log("Ali Ahmad")
-// let boxes = document.getElementsByClassName("box") 
-// console.log(boxes)
-// boxes[2].style.backgroundColor = "#D0D0D0";
-// document.getElementById("1").style.backgroundColor = "#A2B2C2";
-// document.querySelectorAll(".box").forEach(e => {
-//   e.style.backgroundColor = "blue";
-// });
-let a = document.querySelectorAll(".box")
-for (let i = 0; i < a.length; i++) {
-  const element = a[i];
-  element.style.backgroundColor = "#a1a1a1";
+
+function RndmClr () {
+  let r = Math.floor(Math.random() * 256); //0 - 255
+  let g = Math.floor(Math.random() * 256); //0 - 255
+  let b = Math.floor(Math.random() * 256); //0 - 255
+  
+  let rgb = `rgb(${r}, ${g}, ${b})`;
+  console.log(rgb)
+  return rgb;
 }
+
+RndmClr();
+
+document.querySelectorAll(".box").forEach(element => {
+  element.style.backgroundColor = RndmClr();
+  element.style.color = RndmClr();
+
+});
